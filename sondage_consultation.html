@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sondage : Première consultation</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 400px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h1 {
+      font-size: 1.25rem;
+      margin-bottom: 20px;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 8px;
+      background: #3b82f6;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+    #result {
+      margin-top: 16px;
+      font-weight: bold;
+      color: #16a34a;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Quelle date pour ta première consultation ?</h1>
+    <button onclick="vote('Tout de suite')">Tout de suite</button>
+    <button onclick="vote('Dès que possible')">Dès que possible</button>
+    <button onclick="vote('Il n\'y a pas d\'autre choix')">Il n'y a pas d'autre choix</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function vote(choice) {
+      document.getElementById('result').textContent = `✅ Merci ! Vous avez choisi : ${choice}`;
+      localStorage.setItem('reponseConsultation', choice);
+    }
+
+    // Affiche la réponse précédente si déjà voté
+    const previous = localStorage.getItem('reponseConsultation');
+    if (previous) {
+      document.getElementById('result').textContent = `Vous avez déjà voté : ${previous}`;
+    }
+  </script>
+</body>
+</html>
